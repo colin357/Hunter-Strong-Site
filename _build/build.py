@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # ---------------------------------------------------------------- CONFIG
 SITE = "https://www.hunterstrongloans.com"  # TODO: change to the real domain before launch
-UPDATED = "2026-11-07"
+UPDATED = "2026-12-29"
+import datetime as _dt
+UPDATED_LONG = _dt.date.fromisoformat(UPDATED).strftime("%B %-d, %Y")
 NAME = "Hunter Strong"
 TITLE = "Loan Officer"
 NMLS = "1911747"
@@ -315,6 +317,47 @@ page(
     ],
 )
 
+page(
+    slug="buying-a-home-after-bankruptcy",
+    kind="loan",
+    nav="After Bankruptcy",
+    title="Buying a Home After Bankruptcy in Arkansas | Hunter Strong",
+    desc="How long you wait to buy a home after Chapter 7 or Chapter 13 bankruptcy in Arkansas, by loan type, and what to do while you wait. Hunter Strong, NMLS #1911747.",
+    h1="Buying a Home After Bankruptcy",
+    service="Home loans after bankruptcy",
+    answer=f"""<p>Yes, you can buy a house after bankruptcy in Arkansas. Most buyers can get a mortgage again two to four years after a Chapter 7 discharge, depending on the loan: about two years for FHA and VA, three for USDA and four for conventional. With Chapter 13, an FHA or VA loan can be possible after 12 months of on-time plan payments with the court's permission. {NAME}, a {TITLE.lower()} with {COMPANY} (NMLS #{NMLS}), helps buyers plan the timeline.</p>""",
+    body="""
+<h2>Waiting periods by loan type</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Loan</th><th>After a Chapter 7 discharge</th><th>During or after Chapter 13</th></tr></thead>
+<tbody>
+<tr><td>FHA</td><td>2 years</td><td>After 12 months of on-time plan payments, with court or trustee approval</td></tr>
+<tr><td>VA</td><td>2 years</td><td>After 12 months of on-time plan payments, with court approval</td></tr>
+<tr><td>USDA</td><td>3 years</td><td>After 12 months of on-time plan payments, with court approval</td></tr>
+<tr><td>Conventional</td><td>4 years</td><td>2 years after discharge, 4 years after dismissal</td></tr>
+</tbody></table></div>
+<p>Shorter waits can apply when the bankruptcy came from something outside your control, such as a serious illness or the death of the main earner, and you can document it.</p>
+<h2>What lenders look at besides the date</h2>
+<ul>
+<li><strong>Credit since the bankruptcy:</strong> on-time payments on a card, car loan or rent show the pattern has changed.</li>
+<li><strong>Steady income:</strong> two years in the same line of work is the usual starting point.</li>
+<li><strong>A short letter:</strong> a plain explanation of what happened and why it is behind you.</li>
+<li><strong>No new late payments:</strong> one recent late payment can matter more than the bankruptcy itself.</li>
+</ul>
+<h2>What to do while you wait</h2>
+<p>Hunter works with buyers in Sheridan, Grant County, Benton, Bryant, Little Rock and across Arkansas, Mississippi and Tennessee to set a target date, check credit along the way and look at down payment help such as ADFA programs, so you can make an offer the month you're eligible. See <a href="/fha-loans/">FHA loans</a> and <a href="/first-time-home-buyers/">first-time buyer loans</a>.</p>
+<p class="small">Sources: HUD Single Family Housing Policy Handbook 4000.1; VA Lenders Handbook, Chapter 4; USDA HB-1-3555, Chapter 10; Fannie Mae Selling Guide B3-5.3-07.</p>
+""",
+    faqs=[
+        ("Does Chapter 13 make it harder to buy than Chapter 7?",
+         "Not necessarily. FHA and VA loans can be possible while you are still in a Chapter 13 plan, after 12 months of on-time payments and with approval from the court."),
+        ("Do I need a big down payment after bankruptcy?",
+         "No. FHA, VA and USDA loans have the same down payment rules after bankruptcy as before it, once the waiting period is met."),
+        ("When should I talk to a loan officer?",
+         "Before the waiting period ends. Hunter can look at your credit now and give you a plan, so you are ready to buy the month you become eligible."),
+    ],
+)
+
 STATE_INFO = {
     "arkansas": dict(
         state="Arkansas", abbr="AR", dpa="ADFA (Arkansas Development Finance Authority)",
@@ -532,6 +575,7 @@ IMAGES = {
     "new-construction-loans": ("new-construction.jpg", "Builder reviewing house plans at a desk"),
     "investment-property-loans": ("investment.jpg", "Aerial view of a neighborhood of single-family homes"),
     "relocation": ("relocation.jpg", "Wood home on a hill at sunset"),
+    "buying-a-home-after-bankruptcy": ("keys.jpg", "House keys resting next to a small model home"),
     "arkansas-loan-officer": ("lake-dock.jpg", "Wooden dock on a calm lake surrounded by trees"),
     "mississippi-loan-officer": ("mississippi.jpg", "Single-story white home with a green lawn"),
     "tennessee-loan-officer": ("tennessee.jpg", "Brick home with a two-car garage on a suburban street"),
@@ -727,7 +771,7 @@ def render_subpage(p):
 <div class="page-intro"><div class="wrap page-intro-grid">
  <div class="answer">
   <h2>The short answer</h2>{p['answer']}
-  <p class="updated">By {NAME}, {TITLE}, NMLS #{NMLS} · {COMPANY_LEGAL} · Updated <time datetime="{UPDATED}">November 7, 2026</time></p>
+  <p class="updated">By {NAME}, {TITLE}, NMLS #{NMLS} · {COMPANY_LEGAL} · Updated <time datetime="{UPDATED}">{UPDATED_LONG}</time></p>
  </div>
  <aside class="side-card">
   <img src="/assets/hunter-strong.jpg" alt="{NAME}" width="600" height="600" loading="lazy">
@@ -768,6 +812,7 @@ def render_home():
         "new-construction-loans": "Builder purchases, rate locks during the build and construction financing.",
         "investment-property-loans": "Rentals, 2–4 unit house hacks and cash-out to fund the next one.",
         "relocation": "Moving for work or the military? Get pre-approved remotely before you arrive.",
+        "buying-a-home-after-bankruptcy": "How long you wait after Chapter 7 or 13 by loan type, and how to be ready the day you can buy.",
     }
     loan_cards = "".join(photo_card(p, loan_blurbs[p["slug"]], "Read the guide") for p in PAGES if p["kind"] == "loan")
     loan_cards += (f'<div class="help-tile"><h3>Not sure which loan fits?</h3>'

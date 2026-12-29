@@ -305,3 +305,10 @@ section { padding: 76px 0; }
 .help-tile .btn { align-self: flex-start; margin-top: 8px; }
 @media (max-width: 900px) { .help-tile { grid-column: span 2; } }
 @media (max-width: 600px) { .help-tile { grid-column: auto; } .help-tile .btn { align-self: stretch; } }
+
+/* Comparison tables (added 2026-12-29 for the after-bankruptcy guide) */
+.table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.table-wrap th, .table-wrap td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid rgba(82, 75, 75, .2); vertical-align: top; }
+.table-wrap th { font-weight: 600; color: #524B4B; }
+.small { font-size: .85rem; opacity: .8; }
