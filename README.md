@@ -12,7 +12,7 @@ python3 _build/build.py
 This regenerates `index.html`, every page folder, `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`.
 
 ## Before launch
-1. Set `SITE` in `_build/build.py` to the real domain (currently a placeholder: `https://www.hunterstrongloans.com`) and rebuild.
+1. Set `SITE` in `_build/build.py` to the real domain (currently a placeholder: `https://www.hunterstronghomeloans.com`) and rebuild.
 2. Get compliance sign-off from FirstTrust Home Loans (personal LO sites usually need approval).
 3. Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools (Bing feeds ChatGPT/Copilot search).
 

@@ -57,4 +57,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.hunterstrongloans.com/sitemap.xml
+Sitemap: https://www.hunterstronghomeloans.com/sitemap.xml
