@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # ---------------------------------------------------------------- CONFIG
-SITE = "https://www.hunterstrongloans.com"  # TODO: change to the real domain before launch
+SITE = "https://www.hunterstronghomeloans.com"  # TODO: change to the real domain before launch
 UPDATED = "2026-12-29"
 import datetime as _dt
 UPDATED_LONG = _dt.date.fromisoformat(UPDATED).strftime("%B %-d, %Y")
